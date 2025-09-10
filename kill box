@@ -1,0 +1,10 @@
+-- Script ini dimasukkan ke dalam Part (box) yang ingin dijadikan kill box
+local killBox = script.Parent
+
+killBox.Touched:Connect(function(hit)
+	local character = hit.Parent
+	local humanoid = character:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.Health = 0 -- langsung bikin karakter mati
+	end
+end)
